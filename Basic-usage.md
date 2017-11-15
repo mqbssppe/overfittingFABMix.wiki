@@ -72,5 +72,17 @@ for(q in qRange){
 		dealWithLabelSwitching(sameSigma = FALSE, x_data = syntheticDataset$data, 
 		        outputFolder = outputFolder, q = q, compute_regularized_expression = FALSE, Km = Kmax)
 }
-
 ```
+Now, let's read the BIC values per model:
+```R
+# read bic values:
+bic <- array(data = NA, dim = c(length(qRange),2))
+colnames(bic) <- c("sameSigma", "diffSigma")
+for(q in qRange){
+        outputFolder1 <- paste0("fabMix_sameSigma_q_", q)
+        outputFolder2 <- paste0("fabMix_diffSigma_q_", q)
+        bic[q,] <-  c(read.table(paste0(outputFolder1,"/informationCriteria_map_model.txt"))[4,], read.table(paste0(outputFolder2,"/informationCriteria_map_model.txt"))[4,])
+}
+```
+
+
