@@ -10,7 +10,7 @@ This page provides a basic usage overview of the `fabMix` package. Make sure tha
 
     b. Estimating the most probable cluster assignments after dealing with label switching, using the ECR algorithm.
 
-## 1. Simulate data
+## Simulate data
 
 In order to simulate data we will use the `simData` function of the package, which is designed to generate MFA datasets with a given set of parameters. We will simulate n = 150 observations from p = 20 variables. The true number of clusters is equal to K = 5 and the true latent dimensionality equals to q = 2. 
 
@@ -26,4 +26,51 @@ sINV_diag = 1/((1:p))	 				# diagonal of inverse variance of errors
 set.seed(10)
 syntheticDataset <- simData(K.true = K, n = n, q = q, p = p, sINV_values = sINV_diag)
 ```
-The simulated data is returned by `syntheticDataset$data`. You can also use `summary(syntheticDataset)` to inspect other features of the simulated dataset, such as the true parameter values per cluster as well as the true cluster assignments.
+The simulated data is returned by `syntheticDataset$data`, in the form of an 150x20 dimensional array. You can also use `summary(syntheticDataset)` to inspect other features of the simulated dataset, such as the true parameter values per cluster as well as the true cluster assignments.
+
+## Run `fabMix`
+
+The following code performs steps 2, 3 and 4.
+
+```R
+qRange <- 1:4	# range of values for the number of factors
+Kmax <- 20	# number of components for the overfitted mixture model
+nChains <- 8	# number of parallel heated chains
+dN <- 2         # parameter the controls difference between successive chains
+dirPriorAlphas <- c(1, 1 + dN * (2:nChains - 1))/Kmax	# Dirichlet prior parameter per chain
+
+mCycles = 1600	# number of total MCMC cycles (1 cycle = 10 iterations)
+warm_up = 4000	# number of initial iterations before starting to propose switching between heated chains
+burnCycles = 100# number of MCMC cycles that will be discarded as burn-in (NOTE: warm_up + burnCycles = 5000 iterations)
+g = 0.5		# prior parameter g
+h = 0.5		# prior parameter h
+alpha_sigma = 0.5# prior parameter alpha_sigma
+beta_sigma = 0.5 # prior parameter beta_sigma
+
+set.seed(1)
+for(q in qRange){
+#		fit MFA model with q factors and the same variance of errors per component
+		outputFolder <- paste0("fabMix_sameSigma_q_",q)
+		fabMix(sameSigma = TRUE, dirPriorAlphas = dirPriorAlphas, rawData = syntheticDataset$data, outDir = outputFolder,
+		        Kmax = Kmax, mCycles = mCycles, burnCycles = burnCycles, q = q,
+		        g = g, h = h, alpha_sigma = alpha_sigma, beta_sigma = beta_sigma, 
+		        warm_up = 4000) 
+#		compute various information criteria for this model
+		getStuffForDIC(sameSigma = TRUE, x_data = syntheticDataset$data, outputFolder = outputFolder, q = q, Km = Kmax)
+#		reorder the output corresponding on the most probable number of alive clusters in order to deal with label switching
+		dealWithLabelSwitching(sameSigma = TRUE, x_data = syntheticDataset$data, 
+		        outputFolder = outputFolder, q = q, compute_regularized_expression = FALSE, Km = Kmax)
+#		fit MFA model with q factors and the same variance of errors per component
+		outputFolder <- paste0("fabMix_diffSigma_q_",q)
+		fabMix(sameSigma = FALSE, dirPriorAlphas = dirPriorAlphas, rawData = syntheticDataset$data, outDir = outputFolder,
+		        Kmax = Kmax, mCycles = mCycles, burnCycles = burnCycles, q = q,
+		        g = g, h = h, alpha_sigma = alpha_sigma, beta_sigma = beta_sigma,  
+		        warm_up = 4000) 
+#		compute various information criteria for this model
+		getStuffForDIC(sameSigma = FALSE, x_data = syntheticDataset$data, outputFolder = outputFolder, q = q, Km = Kmax)
+#		reorder the output corresponding on the most probable number of alive clusters in order to deal with label switching
+		dealWithLabelSwitching(sameSigma = FALSE, x_data = syntheticDataset$data, 
+		        outputFolder = outputFolder, q = q, compute_regularized_expression = FALSE, Km = Kmax)
+}
+
+```
