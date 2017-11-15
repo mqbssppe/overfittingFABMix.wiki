@@ -84,5 +84,5 @@ for(q in qRange){
         bic[q,] <-  c(read.table(paste0(outputFolder1,"/informationCriteria_map_model.txt"))[4,], read.table(paste0(outputFolder2,"/informationCriteria_map_model.txt"))[4,])
 }
 ```
-
+**NOTE** Our MCMC sampler uses standardized data, therefore the final parameter estimates are not directly comparable with the real parameter values used to generate the data. However, note that resulting cluster assignments are identical. 
 
