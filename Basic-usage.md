@@ -105,5 +105,7 @@ table(syntheticDataset$class, zFABMIX)
   5  0 38  0  0  0
 
 ```
-**NOTE:** Our MCMC sampler uses _standardized data_, therefore the final parameter estimates are not directly comparable with the real parameter values used to generate the data. However, note that resulting cluster assignments are identical. 
+We conclude that our overfitting MFA model infers that the most probable number of **alive clusters** is equal to 5, which are labelled as 3, 7, 9, 11, 18. As shown in the previous R output, the resulting cluster assignments are identical to the true ones. 
+
+**NOTE:** Our MCMC sampler uses _standardized data_, therefore the final parameter estimates are not directly comparable with the real parameter values used to generate the data. 
 
