@@ -2,7 +2,7 @@
 
 This page provides a basic usage overview of the `fabMix` package. Make sure that you have downloaded and installed the latest version of the software (fabMix 2.0). Currently, the code is not optimized for output summaries, so please keep in mind that future versions will improve the practical implementation of the method. Until then, the following example corresponds to a typical implementation of our code. We will use the following example:
 1. Simulate a synthetic dataset from a Mixture of Factor Analyzers (MFA) with K = 5 components and q = 2 factors. 
-2. Run our method to estimate overfitting Bayesian MFA models with K = 20 components, with number of factors ranging in the set q = 1, 2, 3, 4. Both variance parameterizations will be used, that is, same error variance per component and different error variance per component. 
+2. Run our method to estimate overfitting Bayesian MFA models with K = 20 components, with number of factors ranging in the set q = 1, 2, 3. Both variance parameterizations will be used, that is, same error variance per component and different error variance per component. 
 3. Choose the optimal number of clusters and model parameterization according to the Bayesian Information Criterion (BIC). 
 4. Perform inference on the selected model by:
 
@@ -33,7 +33,7 @@ The simulated data is returned by `syntheticDataset$data`, in the form of an 150
 The following code performs steps 2, 3 and 4.
 
 ```R
-qRange <- 1:4	# range of values for the number of factors
+qRange <- 1:3	# range of values for the number of factors
 Kmax <- 20	# number of components for the overfitted mixture model
 nChains <- 8	# number of parallel heated chains
 dN <- 2         # parameter the controls difference between successive chains
@@ -60,7 +60,7 @@ for(q in qRange){
 #		reorder the output corresponding on the most probable number of alive clusters in order to deal with label switching
 		dealWithLabelSwitching(sameSigma = TRUE, x_data = syntheticDataset$data, 
 		        outputFolder = outputFolder, q = q, compute_regularized_expression = FALSE, Km = Kmax)
-#		fit MFA model with q factors and the same variance of errors per component
+#		fit MFA model with q factors and different variance of errors per component
 		outputFolder <- paste0("fabMix_diffSigma_q_",q)
 		fabMix(sameSigma = FALSE, dirPriorAlphas = dirPriorAlphas, rawData = syntheticDataset$data, outDir = outputFolder,
 		        Kmax = Kmax, mCycles = mCycles, burnCycles = burnCycles, q = q,
