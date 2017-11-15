@@ -10,5 +10,20 @@ This page provides a basic usage overview of the `fabMix` package. Make sure tha
 
     b. Estimating the most probable cluster assignments after dealing with label switching, using the ECR algorithm.
 
+## 1. Simulate data
 
+In order to simulate data we will use the `simData` function of the package, which is designed to generate MFA datasets with a given set of parameters. We will simulate n = 150 observations from p = 20 variables. The true number of clusters is equal to K = 5 and the true latent dimensionality equals to q = 2. 
 
+```R
+library('fabMix')
+# Simulation set-up:
+n = 150              # sample size
+p = 20               # number of variables
+q = 2                # number of factors
+K = 5                # number of clusters
+#	simulate data as described in the Appendix A.2 for scenario 1 (default setting)
+sINV_diag = 1/((1:p))	 				# diagonal of inverse variance of errors
+set.seed(10)
+syntheticDataset <- simData(K.true = K, n = n, q = q, p = p, sINV_values = sINV_diag)
+```
+The simulated data is returned by `syntheticDataset$data`. You can also use `summary(syntheticDataset)` to inspect other features of the simulated dataset, such as the true parameter values per cluster as well as the true cluster assignments.
