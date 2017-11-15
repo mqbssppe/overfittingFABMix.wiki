@@ -83,6 +83,15 @@ for(q in qRange){
         outputFolder2 <- paste0("fabMix_diffSigma_q_", q)
         bic[q,] <-  c(read.table(paste0(outputFolder1,"/informationCriteria_map_model.txt"))[4,], read.table(paste0(outputFolder2,"/informationCriteria_map_model.txt"))[4,])
 }
+bestModel <- apply(bic,2,function(y){order(y,decreasing = F)[1]})[order(apply(bic,2,min), decreasing=F)[1]]
+# selected parameterization and number of factors (it corresponds to q = 2 factors with same variance of errors per cluster):
+print(bestModel)
+model_parameterization <- names(bestModel)
+nFactors <- as.numeric(bestModel)
+cat(paste0("Selected parameterization: ", model_parameterization, ", selected number of factors: ", nFactors), "\n")
+# read single best clustering for this model, according to ECR algorithm:
+zFABMIX <- as.numeric(read.table(paste0("fabMix_",model_parameterization,"_q_",nFactors,"/singleBestClusterings.txt"), header=TRUE)[1,])
+
 ```
 **NOTE:** Our MCMC sampler uses _standardized data_, therefore the final parameter estimates are not directly comparable with the real parameter values used to generate the data. However, note that resulting cluster assignments are identical. 
 
