@@ -54,7 +54,7 @@ for(q in qRange){
 		fabMix(sameSigma = TRUE, dirPriorAlphas = dirPriorAlphas, rawData = syntheticDataset$data, outDir = outputFolder,
 		        Kmax = Kmax, mCycles = mCycles, burnCycles = burnCycles, q = q,
 		        g = g, h = h, alpha_sigma = alpha_sigma, beta_sigma = beta_sigma, 
-		        warm_up = 4000) 
+		        warm_up = warm_up) 
 #		compute various information criteria for this model
 		getStuffForDIC(sameSigma = TRUE, x_data = syntheticDataset$data, outputFolder = outputFolder, q = q, Km = Kmax)
 #		reorder the output corresponding on the most probable number of alive clusters in order to deal with label switching
@@ -65,7 +65,7 @@ for(q in qRange){
 		fabMix(sameSigma = FALSE, dirPriorAlphas = dirPriorAlphas, rawData = syntheticDataset$data, outDir = outputFolder,
 		        Kmax = Kmax, mCycles = mCycles, burnCycles = burnCycles, q = q,
 		        g = g, h = h, alpha_sigma = alpha_sigma, beta_sigma = beta_sigma,  
-		        warm_up = 4000) 
+		        warm_up = warm_up) 
 #		compute various information criteria for this model
 		getStuffForDIC(sameSigma = FALSE, x_data = syntheticDataset$data, outputFolder = outputFolder, q = q, Km = Kmax)
 #		reorder the output corresponding on the most probable number of alive clusters in order to deal with label switching
