@@ -95,6 +95,15 @@ cat(paste0("Selected parameterization: ", model_parameterization, ", selected nu
 Finally, let's read the estimated cluster assignments for this model, after reordering the MCMC output according to ECR algorithm:
 ```R
 zFABMIX <- as.numeric(read.table(paste0("fabMix_",model_parameterization,"_q_",nFactors,"/singleBestClusterings.txt"), header=TRUE)[1,])
+table(syntheticDataset$class, zFABMIX)
+   z
+     3  7  9 11 18
+  1  0  0 31  0  0
+  2  0  0  0 26  0
+  3  0  0  0  0 18
+  4 37  0  0  0  0
+  5  0 38  0  0  0
+
 ```
 **NOTE:** Our MCMC sampler uses _standardized data_, therefore the final parameter estimates are not directly comparable with the real parameter values used to generate the data. However, note that resulting cluster assignments are identical. 
 
