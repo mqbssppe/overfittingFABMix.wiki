@@ -164,28 +164,40 @@ V18  36.551768  21.0779424 -13.740642  -9.09380564  23.947282
 V19  -9.084488  17.6841543 -15.781281  -1.43539539 -13.192347
 V20 -39.130766   3.5697968 -15.594730   3.84946507 -33.741862
 ```
-Recall that labels have changed, so we have to apply the suitable permutation to make comparison against the true values. The true cluster labels should be permuted according to (4,5,1,2,3). Thus, the following code plots the observed data per cluster, with the true and estimated cluster means plus/minus 2 estimated standard deviations from the mean (that is, the 95% Highest Density Interval) of each variable:
+Recall that labels have changed, so we have to apply the suitable permutation to make comparison against the true values. The true cluster labels should be permuted according to (4,5,1,2,3). Thus, the following code plots the observed data per cluster, with the true and estimated cluster means plus/minus 2 estimated standard deviations from the mean (that is, the 95% Highest Density Interval) of each variable, as well as the correlation matrix per variable (using the `corrplot` package):
 ```R
+library('corrplot')
 myPerm <- c(4,5,1,2,3)
-par(mfrow = c(1,5), mar = c(3,3,4,1))
-for(j in 1:5){
+png(file = "example.png", width = 800, height = 1600, pointsize = 15, bg = "transparent")
+par(mfrow = c(5,2), mar = c(3,3,4,1))
+mat <- matrix(c(1:10), byrow = TRUE, ncol = 2)
+layout(mat, widths = rep(c(2, 1), 5), heights = rep(1, 10))
+for(k in 1:5){
 	# read the estimated covariance matrix:
-	s <- read.table(paste0("fabMix_sameSigma_q_2/estimated_cov_cluster_",j,".txt"))
+	s <- read.table(paste0("fabMix_sameSigma_q_2/estimated_cov_cluster_",k,".txt"))
 	# apply the transformation:
-	sNew <- apply( s, 2, function(y){(sdevs^2)*y})
+	sNew <- array(data = NA, dim = c(p,p))
+	for(i in 1:p){
+		for(j in 1:p){
+			sNew[i,j] <- sdevs[i]*sdevs[j]*s[i,j]
+		}
+	}
 	# find which observations are truly assigned to cluster j:
-	ind <- which(syntheticDataset$class == myPerm[j])
+	ind <- which(syntheticDataset$class == myPerm[k])
 	# plot them:
-	matplot(t(syntheticDataset$data[ind,]), col = "gray", type = "l", lty = 1, main = paste0("cluster ", j), xlab = "", ylab = "")
+	matplot(t(syntheticDataset$data[ind,]), col = "gray", type = "l", lty = 1, main = paste0("cluster ", k), xlab = "", ylab = "")
 	# draw the estimated means, after applying the reverse transformation:
-	points(apply(t(mu[as.numeric(names(table(zFABMIX))),]), 2, function(y){cMeans + sdevs*y})[,j], type = "l", col = "blue")
+	points(apply(t(mu[as.numeric(names(table(zFABMIX))),]), 2, function(y){cMeans + sdevs*y})[,k], type = "l", col = "blue")
 	# plot the real mean values:
-	points(syntheticDataset$means[myPerm[j],], type = "l", col = 2)
+	points(syntheticDataset$means[myPerm[k],], type = "l", col = 2)
 	# plot 95% lines based on the estimated covariance matrix:
-	points(apply(t(mu[as.numeric(names(table(zFABMIX))),]), 2, function(y){cMeans + sdevs*y})[,j] + 2*sqrt(diag(sNew)), type = "l", col = "blue", lty = 2)
-	points(apply(t(mu[as.numeric(names(table(zFABMIX))),]), 2, function(y){cMeans + sdevs*y})[,j] - 2*sqrt(diag(sNew)), type = "l", col = "blue", lty = 2)
+	points(apply(t(mu[as.numeric(names(table(zFABMIX))),]), 2, function(y){cMeans + sdevs*y})[,k] + 2*sqrt(diag(sNew)), type = "l", col = "blue", lty = 2)
+	points(apply(t(mu[as.numeric(names(table(zFABMIX))),]), 2, function(y){cMeans + sdevs*y})[,k] - 2*sqrt(diag(sNew)), type = "l", col = "blue", lty = 2)
 	legend("bottomleft", col = c("blue","blue", 2, "gray"), c("estimated mean", "95% HDI", "true mean", "observed data"), lty = c(1,2,1,1))
+	# plot the correlation matrix, after converting covariance --> correlation
+	corrplot(cov2cor(sNew),method = "ellipse")
 }
+dev.off()
 ```
 which produces the following plot:
 
