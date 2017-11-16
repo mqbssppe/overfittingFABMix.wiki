@@ -176,5 +176,5 @@ legend("bottomleft", col = c(1,2, "gray"), c("estimated mean", "true mean", "obs
 ```
 which produces the following plot:
 
-![True and estimated (ergodic) means, along with the observed data per cluster.](https://github.com/mqbssppe/overfittingFABMix/blob/master/oldSources/example.pdf)
+[[https://github.com/mqbssppe/overfittingFABMix/blob/master/oldSources/example.pdf|alt=True and estimated (ergodic) means, along with the observed data per cluster]]
 
