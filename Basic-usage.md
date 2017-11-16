@@ -178,4 +178,4 @@ which produces the following plot:
 
 [[https://github.com/mqbssppe/overfittingFABMix/blob/master/oldSources/example.pdf]]
 
-![tge](https://github.com/mqbssppe/overfittingFABMix/blob/master/oldSources/example.pdf)
+[tge](https://github.com/mqbssppe/overfittingFABMix/blob/master/oldSources/example.pdf)
