@@ -135,7 +135,7 @@ V20 -0.8322092  0.65429492 -0.01286604  0.66403081 -0.64460916
 
 ```
 
-**NOTE:** Our MCMC sampler uses _standardized data_, therefore the final parameter estimates are not directly comparable with the real parameter values used to generate the data. However, we can apply the reverse transformation to the means and compare them with the true values:
+**NOTE:** Our MCMC sampler uses _standardized data_, therefore the final parameter estimates are not directly comparable with the real parameter values used to generate the data. However, we can apply the reverse transformation to the means, that is:
 ```R
 > cMeans <- colMeans(syntheticDataset$data)
 > sdevs <- sqrt(apply(syntheticDataset$data, 2, var))
@@ -162,5 +162,6 @@ V18  36.551768  21.0779424 -13.740642  -9.09380564  23.947282
 V19  -9.084488  17.6841543 -15.781281  -1.43539539 -13.192347
 V20 -39.130766   3.5697968 -15.594730   3.84946507 -33.741862
 ```
+
 
 
