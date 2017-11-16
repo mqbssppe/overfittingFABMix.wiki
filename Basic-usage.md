@@ -107,5 +107,36 @@ table(syntheticDataset$class, zFABMIX)
 ```
 We conclude that our overfitting MFA model infers that the most probable number of **alive clusters** is equal to 5, which are labelled as 3, 7, 9, 11, 18. As shown in the previous R output, the resulting cluster assignments are identical to the true ones. 
 
+Next let's see the ergodic means of the estimated means, conditional on the model with 5 alive clusters. 
+```R
+mu <- read.table("fabMix_sameSigma_q_2/mu_estimate_ecr.txt", header=TRUE) 
+> t(mu[as.numeric(names(table(zFABMIX))),])
+             3           7           9          11          18
+V1  -0.9233981  0.43914359  0.75716179  0.13340082 -0.69642867
+V2  -0.5591727  0.54303804  0.44112470 -0.14724664 -0.73278102
+V3   0.6048117  0.02611806 -0.39641658 -0.66879268  0.09820174
+V4   0.2738190 -0.23577984 -0.41778363 -0.42914396  1.05469997
+V5  -0.8981202 -0.16531580  0.21388290  0.35752949  1.13480966
+V6  -0.9919631 -0.20194989  0.56365745  0.77498374  0.19906742
+V7   0.3001538 -0.54671936  0.30301610  0.62616080 -1.06596245
+V8   1.0973291 -0.50686858 -0.20461135  0.07994657 -1.07842982
+V9   0.3758981  0.04042629 -0.43375238 -0.26685998  0.09347391
+V10 -1.0020374  0.58827916 -0.21501373 -0.16998109  1.26914114
+V11 -1.0402047  0.54710586 -0.06658435 -0.10423547  1.17755886
+V12  0.4288792  0.15714428 -0.33984146 -0.54906112  0.12779678
+V13  1.1480411 -0.27566424 -0.22048739 -0.42627184 -0.81961526
+V14  0.5589555 -0.21703576  0.14258545 -0.15795365 -0.75970931
+V15 -0.7373179  0.17871945  0.28082621  0.02417624  0.56320175
+V16 -0.5678002  0.22645483 -0.22764269 -0.30848470  1.44587167
+V17  0.5374422  0.12733296 -0.76947123 -0.77881331  1.06559944
+V18  0.8161937  0.27928536 -0.92884441 -0.76760921  0.37884527
+V19 -0.2422589  0.78552095 -0.49938176  0.05142737 -0.39997985
+V20 -0.8322092  0.65429492 -0.01286604  0.66403081 -0.64460916
+
+```
+
+
+
+
 **NOTE:** Our MCMC sampler uses _standardized data_, therefore the final parameter estimates are not directly comparable with the real parameter values used to generate the data. 
 
