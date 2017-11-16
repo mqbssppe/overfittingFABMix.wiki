@@ -105,7 +105,7 @@ table(syntheticDataset$class, zFABMIX)
   5  0 38  0  0  0
 
 ```
-We conclude that our overfitting MFA model infers that the most probable number of **alive clusters** is equal to 5, which are labelled as 3, 7, 9, 11, 18. As shown in the previous R output, the resulting cluster assignments are identical to the true ones. 
+We conclude that our overfitting MFA model infers that the most probable number of **alive clusters** is equal to 5, which are labelled as 3, 7, 9, 11, 18. As shown in the previous R output, the resulting cluster assignments are identical to the true ones (up to a permutation of labels). 
 
 Next let's see the ergodic means of the estimated means, conditional on the model with 5 alive clusters. 
 ```R
