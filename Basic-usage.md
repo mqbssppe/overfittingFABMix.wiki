@@ -10,7 +10,9 @@ This page provides a basic usage overview of the `fabMix` package. Make sure tha
 
     b. Estimating the most probable cluster assignments after dealing with label switching, using the ECR algorithm.
 
-    c. Look at the estimated marginal mean per cluster and compare against the true values.
+    c. Look at the estimated marginal mean and covariance matrix per cluster and compare against the true values.
+    
+    d. Calculate the estimated regularized score of each variable to the factors.
 
 ## Simulate data
 
@@ -61,7 +63,7 @@ for(q in qRange){
 		getStuffForDIC(sameSigma = TRUE, x_data = syntheticDataset$data, outputFolder = outputFolder, q = q, Km = Kmax)
 #		reorder the output corresponding on the most probable number of alive clusters in order to deal with label switching
 		dealWithLabelSwitching(sameSigma = TRUE, x_data = syntheticDataset$data, 
-		        outputFolder = outputFolder, q = q, compute_regularized_expression = FALSE, Km = Kmax)
+		        outputFolder = outputFolder, q = q, compute_regularized_expression = TRUE, Km = Kmax)
 #		fit MFA model with q factors and different variance of errors per component
 		outputFolder <- paste0("fabMix_diffSigma_q_",q)
 		fabMix(sameSigma = FALSE, dirPriorAlphas = dirPriorAlphas, rawData = syntheticDataset$data, outDir = outputFolder,
@@ -94,7 +96,7 @@ model_parameterization <- names(bestModel)
 nFactors <- as.numeric(bestModel)
 cat(paste0("Selected parameterization: ", model_parameterization, ", selected number of factors: ", nFactors), "\n")
 ```
-Finally, let's read the estimated cluster assignments for this model, after reordering the MCMC output according to ECR algorithm:
+Next, let's read the estimated cluster assignments for this model, after reordering the MCMC output according to ECR algorithm:
 ```R
 zFABMIX <- as.numeric(read.table(paste0("fabMix_",model_parameterization,"_q_",nFactors,"/singleBestClusterings.txt"), header=TRUE)[1,])
 table(syntheticDataset$class, zFABMIX)
@@ -199,7 +201,27 @@ for(k in 1:5){
 }
 dev.off()
 ```
-which produces the following plot:
+which produces the following figure:
 
 ![means +/- 2 s.d. per cluster](https://github.com/mqbssppe/overfittingFABMix/blob/master/oldSources/example.png)
 
+Finally, let's look at the estimated (regularized) score of variables to factors. This is why we have enabled the option `compute_regularized_expression = TRUE` to the `dealWithLabelSwitching` command above (for the case of the `right` parameterization only).
+
+```R
+# first read the estimated regularized expression according to the selected model
+q <- 2
+outputFolder <- paste0("fabMix_sameSigma_q_",q)
+rr1 <- read.table("fabMix_sameSigma_q_2/estimated_regularized_expression_per_cluster_1.txt")
+rr2 <- read.table("fabMix_sameSigma_q_2/estimated_regularized_expression_per_cluster_2.txt")
+png(file = "example_scores.png", width = 800, height = 400, pointsize = 15, bg = "transparent")
+plot(range(rr1), range(rr2), type = "n", xlab = "factor 1", ylab = "factor 2", main = "regularized score of each variable to the factor space")
+for(k in 1:5){
+	abline(h = 0, lty = 2, col = "gray")
+	abline(v = 0, lty = 2, col = "gray")
+	text(as.numeric(rr1[k,]),as.numeric(rr2[k,]), labels = 1:p, col = k)
+	legend("bottomright", paste0("cluster label ", names(table(zFABMIX))), col = 1:5, pch = 16)
+}
+dev.off()
+```
+resulting to the following figure:
+![means +/- 2 s.d. per cluster](https://github.com/mqbssppe/overfittingFABMix/blob/master/oldSources/example_scores.png)
