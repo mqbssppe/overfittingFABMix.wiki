@@ -174,4 +174,7 @@ points(syntheticDataset$means[myPerm[j],], type = "l", col = 2)
 legend("bottomleft", col = c(1,2, "gray"), c("estimated mean", "true mean", "observed data"), lty = 1)
 }
 ```
+which produces the following plot:
+
+![True and estimated (ergodic) means, along with the observed data per cluster.](https://github.com/mqbssppe/overfittingFABMix/blob/master/oldSources/example.pdf)
 
