@@ -162,6 +162,13 @@ V18  36.551768  21.0779424 -13.740642  -9.09380564  23.947282
 V19  -9.084488  17.6841543 -15.781281  -1.43539539 -13.192347
 V20 -39.130766   3.5697968 -15.594730   3.84946507 -33.741862
 ```
-
-
+Recall that labels have changed, so we have to apply the suitable permutation to make comparison against the true values. The true cluster labels should be permuted according to (4,5,1,2,3). Thus, the following code plots the observed data per cluster, with the true and estimated cluster means:
+```R
+par(mfrow = c(1,5))
+for(j in 1:5)
+ind <- which(syntheticDataset$class == myPerm[j])
+matplot(t(syntheticDataset$data[ind,]), col = "gray", type = "l", lty = 1, main = paste0("cluster ", j))
+points(apply(t(mu[as.numeric(names(table(zFABMIX))),]), 2, function(y){cMeans + sdevs*y})[,j], type = "l")
+points(syntheticDataset$means[myPerm[j],], type = "l", col = 2); legend("bottomleft", col = c(1,2, "gray"), c("estimated mean", "true mean", "observed data"), lty = 1)
+```
 
