@@ -109,7 +109,7 @@ We conclude that our overfitting MFA model infers that the most probable number 
 
 Next let's see the ergodic means of the estimated means, conditional on the model with 5 alive clusters. 
 ```R
-mu <- read.table("fabMix_sameSigma_q_2/mu_estimate_ecr.txt", header=TRUE) 
+> mu <- read.table("fabMix_sameSigma_q_2/mu_estimate_ecr.txt", header=TRUE) 
 > t(mu[as.numeric(names(table(zFABMIX))),])
              3           7           9          11          18
 V1  -0.9233981  0.43914359  0.75716179  0.13340082 -0.69642867
