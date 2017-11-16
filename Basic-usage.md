@@ -164,6 +164,7 @@ V20 -39.130766   3.5697968 -15.594730   3.84946507 -33.741862
 ```
 Recall that labels have changed, so we have to apply the suitable permutation to make comparison against the true values. The true cluster labels should be permuted according to (4,5,1,2,3). Thus, the following code plots the observed data per cluster, with the true and estimated cluster means:
 ```R
+myPerm <- c(4,5,1,2,3)
 par(mfrow = c(1,5))
 for(j in 1:5){
 ind <- which(syntheticDataset$class == myPerm[j])
