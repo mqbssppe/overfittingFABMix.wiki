@@ -175,14 +175,14 @@ layout(mat, widths = rep(c(2, 1), 5), heights = rep(1, 10))
 for(k in 1:5){
 	# read the estimated covariance matrix:
 	s <- read.table(paste0("fabMix_sameSigma_q_2/estimated_cov_cluster_",k,".txt"))
-	# apply the transformation:
+	# apply the suitable transformation:
 	sNew <- array(data = NA, dim = c(p,p))
 	for(i in 1:p){
 		for(j in 1:p){
 			sNew[i,j] <- sdevs[i]*sdevs[j]*s[i,j]
 		}
 	}
-	# find which observations are truly assigned to cluster j:
+	# find which observations are truly assigned to cluster k:
 	ind <- which(syntheticDataset$class == myPerm[k])
 	# plot them:
 	matplot(t(syntheticDataset$data[ind,]), col = "gray", type = "l", lty = 1, main = paste0("cluster ", k), xlab = "", ylab = "")
