@@ -10,6 +10,8 @@ This page provides a basic usage overview of the `fabMix` package. Make sure tha
 
     b. Estimating the most probable cluster assignments after dealing with label switching, using the ECR algorithm.
 
+    c. Look at the estimated marginal mean per cluster and compare against the true values.
+
 ## Simulate data
 
 In order to simulate data we will use the `simData` function of the package, which is designed to generate MFA datasets with a given set of parameters. We will simulate n = 150 observations from p = 20 variables. The true number of clusters is equal to K = 5 and the true latent dimensionality equals to q = 2. 
@@ -107,7 +109,7 @@ table(syntheticDataset$class, zFABMIX)
 ```
 We conclude that our overfitting MFA model infers that the most probable number of **alive clusters** is equal to 5, which are labelled as 3, 7, 9, 11, 18. As shown in the previous R output, the resulting cluster assignments are identical to the true ones (up to a permutation of labels). 
 
-Next let's see the ergodic means of the estimated means, conditional on the model with 5 alive clusters. 
+Next let's see the ergodic means of the estimated means, conditionally on the model with 5 alive clusters. 
 ```R
 > mu <- read.table("fabMix_sameSigma_q_2/mu_estimate_ecr.txt", header=TRUE) 
 > t(mu[as.numeric(names(table(zFABMIX))),])
