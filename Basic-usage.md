@@ -189,4 +189,4 @@ for(j in 1:5){
 ```
 which produces the following plot:
 
-[means +/- 2 s.d. per cluster](https://github.com/mqbssppe/overfittingFABMix/blob/master/oldSources/example.pdf)
+[means +/- 2 s.d. per cluster](https://github.com/mqbssppe/overfittingFABMix/blob/master/oldSources/example.png)
