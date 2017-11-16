@@ -178,3 +178,4 @@ which produces the following plot:
 
 [[https://github.com/mqbssppe/overfittingFABMix/blob/master/oldSources/example.pdf]]
 
+![](https://github.com/mqbssppe/overfittingFABMix/blob/master/oldSources/example.pdf)
