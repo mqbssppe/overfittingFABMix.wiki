@@ -176,6 +176,4 @@ legend("bottomleft", col = c(1,2, "gray"), c("estimated mean", "true mean", "obs
 ```
 which produces the following plot:
 
-[[https://github.com/mqbssppe/overfittingFABMix/blob/master/oldSources/example.pdf]]
-
-[tge](https://github.com/mqbssppe/overfittingFABMix/blob/master/oldSources/example.pdf)
+[means per cluster](https://github.com/mqbssppe/overfittingFABMix/blob/master/oldSources/example.pdf)
