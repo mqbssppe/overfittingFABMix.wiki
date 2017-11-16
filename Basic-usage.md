@@ -135,8 +135,32 @@ V20 -0.8322092  0.65429492 -0.01286604  0.66403081 -0.64460916
 
 ```
 
+**NOTE:** Our MCMC sampler uses _standardized data_, therefore the final parameter estimates are not directly comparable with the real parameter values used to generate the data. However, we can apply the reverse transformation to the means and compare them with the true values:
+```R
+> cMeans <- colMeans(syntheticDataset$data)
+> sdevs <- sqrt(apply(syntheticDataset$data, 2, var))
+> apply(t(mu[as.numeric(names(table(zFABMIX))),]), 2, function(y){cMeans + sdevs*y})
+             3           7          9           11         18
+V1  -39.618657   2.7483279  12.636812  -6.75846326 -32.561250
+V2   -9.531933  16.2281827  13.846334   0.09532196 -13.589387
+V3   35.393651  21.6794844  11.666050   5.21114713  23.387759
+V4   27.303053  14.2627813   9.605434   9.31473140  47.285239
+V5  -21.721526  -1.0715715   9.614003  13.66187132  35.565125
+V6  -37.685351 -14.8049117   7.368683  13.48913500  -3.190609
+V7    3.817032 -18.0639533   3.890987  12.24019997 -31.479836
+V8   39.737455  -7.4652264   1.428536   9.80150448 -24.283119
+V9   16.869839   9.0051739  -2.111280   1.80127839  10.248801
+V10 -31.334071  21.0924939  -5.388955  -3.90440384  43.537871
+V11 -29.587339  20.6996357   1.257552   0.06474157  40.672774
+V12  17.050328  10.5021328  -1.474094  -6.51581246   9.794925
+V13  40.327417  -6.3175508  -4.509788 -11.25191938 -24.139060
+V14   4.161414 -15.2220479  -6.239080 -13.74623761 -28.777475
+V15 -36.563178 -12.9301227 -10.295847 -16.91721806  -3.010776
+V16 -22.696641  -0.3977266 -13.146631 -15.41629159  33.837715
+V17  28.966576  15.8791021 -12.739863 -13.03798949  45.821219
+V18  36.551768  21.0779424 -13.740642  -9.09380564  23.947282
+V19  -9.084488  17.6841543 -15.781281  -1.43539539 -13.192347
+V20 -39.130766   3.5697968 -15.594730   3.84946507 -33.741862
+```
 
-
-
-**NOTE:** Our MCMC sampler uses _standardized data_, therefore the final parameter estimates are not directly comparable with the real parameter values used to generate the data. 
 
