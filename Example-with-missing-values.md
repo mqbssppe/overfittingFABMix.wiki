@@ -99,4 +99,6 @@ table(syntheticDataset$class, zFABMIX)
 ```
 
 
+### Warning
 
+A larger number of warm-up iterations `warm_up` and total number of MCMC cycles `mCycles` may be required in general. 
