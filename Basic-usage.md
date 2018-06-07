@@ -225,3 +225,7 @@ dev.off()
 ```
 resulting to the following figure:
 ![means +/- 2 s.d. per cluster](https://github.com/mqbssppe/overfittingFABMix/blob/master/oldSources/example_scores.png)
+
+### Warning
+
+A larger number of warm-up iterations `warm_up` and total number of MCMC cycles `mCycles` may be required in general. 
