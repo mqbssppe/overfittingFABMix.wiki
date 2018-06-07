@@ -1,5 +1,7 @@
 The fabMix package also addresses the case where some observations may be missing. This is actually work in progress, but the following code illustrates the workflow in such a case. The main difference with the basic usage is that now the user should call the `fabMix_missing_values` function (instead of the `fabMix` function). Let's see an example using synthetic data with p = 15 variables, q = 2 factors with K = 5 clusters. 
 
+The number of the overfitted mixture components will be equal to `K_max = 20`. We will apply the algorithm for a range of factors `qRange = 1:3` considering both parameterizations for the variance of errors: `sameSigma = FALSE` and `sameSigma = TRUE`. Then, the best model will be selected according to BIC. 
+
 ```R
 dir.create("missingValues_scenario")
 setwd("missingValues_scenario")
@@ -67,3 +69,34 @@ for(q in qRange){
 
 
 ```
+
+
+
+```R
+# read bic values:
+bic <- array(data = NA, dim = c(length(qRange),2))
+colnames(bic) <- c("sameSigma", "diffSigma")
+for(q in qRange){
+        outputFolder1 <- paste0("sameSigma_q_", q)
+        outputFolder2 <- paste0("diffSigma_q_", q)
+        bic[q,] <-  c(read.table(paste0(outputFolder1,"/informationCriteria_map_model.txt"))[4,], read.table(paste0(outputFolder2,"/informationCriteria_map_model.txt"))[4,])
+}
+
+bestModel <- apply(bic,2,function(y){order(y,decreasing = F)[1]})[order(apply(bic,2,min), decreasing=F)[1]]
+# selected parameterization and number of factors (it corresponds to q=2 factors with same variance of errors per cluster):
+print(bestModel)
+# plot bic values:
+matplot(bic, type = "b", xlab = "Number of factors", col = c(2,4), lty = 1)
+legend("bottomleft", c("1: Sigma_k = Sigma model", "2: Sigma_k model"), lty = 1, col = c(2,4))
+
+# read single best clustering for this model:
+model_parameterization <- names(bestModel)
+nFactors <- as.numeric(bestModel)
+cat(paste0("Selected parameterization: ", model_parameterization, ", selected number of factors: ", nFactors), "\n")
+zFABMIX <- as.numeric(read.table(paste0(model_parameterization,"_q_",nFactors,"/singleBestClusterings.txt"), header=TRUE)[1,])
+# compare with ground truth
+table(syntheticDataset$class, zFABMIX)
+```
+
+
+
