@@ -1,3 +1,6 @@
+## ## NOTE: the following instructions apply to version 2.0 of the package.
+
+
 The fabMix package also addresses the case where some observations may be missing. This is actually work in progress, but the following code illustrates the workflow in such a case. The main difference with the basic usage is that now the user should call the `fabMix_missing_values` function (instead of the `fabMix` function). Let's see an example using synthetic data with p = 15 variables, q = 2 factors with K = 5 clusters. 
 
 The number of the overfitted mixture components will be equal to `K_max = 20`. We will apply the algorithm for a range of factors `qRange = 1:3` considering both parameterizations for the variance of errors: `sameSigma = FALSE` and `sameSigma = TRUE`. Then, the best model will be selected according to BIC. 
